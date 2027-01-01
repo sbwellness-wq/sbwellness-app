@@ -1,6 +1,13 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-KSJNVJ7C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>SB Wellness &amp; Nutrition Centre</title>
@@ -58,6 +65,16 @@
       background-color: #065f46;
       border-color: #065f46;
       color: #ffffff;
+    }
+  
+    /* New Year 2027 Offer Pop-up */
+    @keyframes sbPopIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .sb-pop-animate { animation: sbPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @media print {
+      #nyOfferModal { display: none !important; }
     }
   </style>
 </head>
@@ -620,6 +637,67 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 hidden -translate-x-1/2 rounded-xl bg-emerald-950 px-4 py-2.5 text-xs font-medium text-white shadow-lg sm:text-sm"></div>
+
+  <!-- New Year 2027 Offer Pop-up -->
+  <div id="nyOfferModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-emerald-950/60 p-4 backdrop-blur-[2px]" role="dialog" aria-modal="true" aria-labelledby="nyTitle">
+    <div id="nyOfferCard" class="sb-pop-animate relative w-full max-w-md overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-2xl">
+      <!-- Top Decorative Header -->
+      <div class="relative bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 px-6 pt-6 pb-5 text-white">
+        <button id="nyCloseBtn" type="button" aria-label="Close offer" class="absolute top-3.5 right-3.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/15 text-lg leading-none text-white transition hover:bg-white/25">
+          &times;
+        </button>
+        <div class="inline-flex items-center gap-1.5 rounded-full border border-amber-300/50 bg-amber-400/20 px-3 py-1 text-[11px] font-bold tracking-wide text-amber-100">
+          <span aria-hidden="true">&#10024;</span>
+          <span id="nyBadge">Happy New Year 2027</span>
+        </div>
+        <h2 id="nyTitle" class="mt-3 text-xl font-extrabold leading-snug tracking-tight sm:text-2xl">
+          नया साल 2027: सेहत की नई शुरुआत
+        </h2>
+        <p id="nySubtitle" class="mt-1.5 text-xs leading-relaxed text-emerald-50/95 sm:text-sm">
+          वज़न प्रबंधन, थायरॉइड, BP, शुगर या परिवार के सही पोषण के लिए आज ही अपना पर्सनलाइज़्ड न्यूट्रिशन प्लान समझें।
+        </p>
+      </div>
+
+      <!-- Body -->
+      <div class="px-6 py-5">
+        <ul class="space-y-2.5 text-xs font-medium text-emerald-900 sm:text-sm">
+          <li class="flex items-start gap-2.5 rounded-xl bg-emerald-50/80 px-3 py-2">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-bold text-white">&#10003;</span>
+            <span id="nyPoint1">2027 हेल्थ गोल चेक-इन व पर्सनलाइज़्ड गाइडेंस</span>
+          </li>
+          <li class="flex items-start gap-2.5 rounded-xl bg-emerald-50/80 px-3 py-2">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-bold text-white">&#10003;</span>
+            <span id="nyPoint2">BMI, BMR और डेली हैबिट ट्रैकर बिल्कुल फ्री</span>
+          </li>
+          <li class="flex items-start gap-2.5 rounded-xl bg-emerald-50/80 px-3 py-2">
+            <span class="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-700 text-[11px] font-bold text-white">&#10003;</span>
+            <span id="nyPoint3">सीधी WhatsApp सपोर्ट: +91 88221 20920</span>
+          </li>
+        </ul>
+
+        <!-- Action Buttons -->
+        <div class="mt-5 flex flex-col gap-2.5 sm:flex-row">
+          <a id="nyWhatsappBtn" href="https://wa.me/918822120920" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-700 px-4 py-3 text-center text-xs font-bold text-white shadow-sm transition hover:bg-emerald-800 sm:text-sm">
+            <span id="nyCtaPrimary">WhatsApp पर सलाह लें</span>
+          </a>
+          <button id="nyFormBtn" type="button" class="inline-flex items-center justify-center rounded-xl border border-emerald-200 bg-white px-4 py-3 text-xs font-bold text-emerald-900 transition hover:bg-emerald-50 sm:text-sm">
+            <span id="nyCtaSecondary">हेल्थ फॉर्म भरें</span>
+          </button>
+        </div>
+
+        <!-- Dismiss Today & Disclaimer -->
+        <div class="mt-4 flex flex-col gap-2 border-t border-emerald-100 pt-3">
+          <label class="inline-flex cursor-pointer items-center gap-2 text-[11px] text-emerald-700 select-none">
+            <input id="nyDontShowToday" type="checkbox" class="h-3.5 w-3.5 rounded border-emerald-300 text-emerald-700 focus:ring-emerald-600" />
+            <span id="nyDontShowLabel">आज दोबारा न दिखाएँ</span>
+          </label>
+          <p id="nyDisclaimer" class="text-[10px] leading-relaxed text-emerald-700/80">
+            सामान्य वेलनेस मार्गदर्शन के लिए। निदान या उपचार हेतु डॉक्टर से परामर्श लें।
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script>
     // ---- Storage Helper (sandbox-safe) ----
@@ -1521,6 +1599,7 @@
       renderWeeklyHistory();
       renderConcernCheckboxes();
       renderIntakeSavedList();
+      if (typeof updateNyOfferLanguage === 'function') updateNyOfferLanguage();
       const inN = document.getElementById('inName');
       const inP = document.getElementById('inPhone');
       const inNt = document.getElementById('inNotes');
@@ -1844,6 +1923,130 @@
     document.getElementById('printIntakeBtn').addEventListener('click', triggerPrintPdf);
     document.getElementById('printIntakeBtnBottom').addEventListener('click', triggerPrintPdf);
 
+    // ---- New Year 2027 Offer Pop-up Logic ----
+    const NY_OFFER_COPY = {
+      hi: {
+        badge: 'Happy New Year 2027',
+        title: 'नया साल 2027: सेहत की नई शुरुआत',
+        subtitle: 'वज़न प्रबंधन, थायरॉइड, BP, शुगर या परिवार के सही पोषण के लिए आज ही अपना पर्सनलाइज़्ड न्यूट्रिशन प्लान समझें।',
+        p1: '2027 हेल्थ गोल चेक-इन व पर्सनलाइज़्ड गाइडेंस',
+        p2: 'BMI, BMR और डेली हैबिट ट्रैकर बिल्कुल फ्री',
+        p3: 'सीधी WhatsApp सपोर्ट: +91 88221 20920',
+        ctaPrimary: 'WhatsApp पर सलाह लें',
+        ctaSecondary: 'हेल्थ फॉर्म भरें',
+        dontShow: 'आज दोबारा न दिखाएँ',
+        disclaimer: 'सामान्य वेलनेस मार्गदर्शन के लिए। निदान या उपचार हेतु डॉक्टर से परामर्श लें।',
+        waText: 'नमस्ते SB Wellness & Nutrition Centre, मुझे New Year 2027 पर्सनलाइज़्ड न्यूट्रिशन गाइडेंस के बारे में जानकारी चाहिए।'
+      },
+      en: {
+        badge: 'Happy New Year 2027',
+        title: 'New Year 2027: A Fresh Start for Health',
+        subtitle: 'Explore a personalized nutrition plan for weight management, thyroid, BP, sugar, or family wellness.',
+        p1: '2027 health goal check-in & personalized guidance',
+        p2: 'Free BMI, BMR & daily habit tracker inside',
+        p3: 'Direct WhatsApp support: +91 88221 20920',
+        ctaPrimary: 'Get Guidance on WhatsApp',
+        ctaSecondary: 'Fill Health Form',
+        dontShow: "Don't show again today",
+        disclaimer: 'For general wellness guidance only. Consult a doctor for medical diagnosis or treatment.',
+        waText: 'Hello SB Wellness & Nutrition Centre, I would like information about New Year 2027 personalized nutrition guidance.'
+      },
+      as: {
+        badge: 'নৱবৰ্ষ ২০২৭',
+        title: 'নৱবৰ্ষ ২০২৭: স্বাস্থ্যৰ নতুন আৰম্ভণি',
+        subtitle: 'ওজন ব্যৱস্থাপনা, থাইৰয়ড, বিপি, চুগাৰ বা পৰিয়ালৰ সঠিক পুষ্টিৰ বাবে আজিই ব্যক্তিগত পুষ্টি পৰিকল্পনা বুজি লওক।',
+        p1: '২০২৭ স্বাস্থ্য লক্ষ্য চেক-ইন আৰু ব্যক্তিগত পৰামৰ্শ',
+        p2: 'BMI, BMR আৰু দৈনিক অভ্যাস ট্ৰেকাৰ সম্পূৰ্ণ বিনামূলীয়া',
+        p3: 'পোনপটীয়া WhatsApp সহায়: +91 88221 20920',
+        ctaPrimary: 'WhatsApp-ত পৰামৰ্শ লওক',
+        ctaSecondary: 'স্বাস্থ্য প্ৰ-পত্ৰ পূৰণ কৰক',
+        dontShow: 'আজি পুনৰ নেদেখুৱাব',
+        disclaimer: 'সাধাৰণ ৱেলনেছ পৰামৰ্শৰ বাবেহে। ৰোগ নিৰ্ণয় বা চিকিৎসাৰ বাবে চিকিৎসকৰ পৰামৰ্শ লওক।',
+        waText: 'নমস্কাৰ SB Wellness & Nutrition Centre, মোক নৱবৰ্ষ ২০২৭ৰ ব্যক্তিগত পুষ্টি পৰামৰ্শৰ বিষয়ে জানিব লাগে।'
+      }
+    };
+
+    function getLocalTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function updateNyOfferLanguage() {
+      const c = NY_OFFER_COPY[currentLang] || NY_OFFER_COPY.hi;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('nyBadge', c.badge);
+      setTxt('nyTitle', c.title);
+      setTxt('nySubtitle', c.subtitle);
+      setTxt('nyPoint1', c.p1);
+      setTxt('nyPoint2', c.p2);
+      setTxt('nyPoint3', c.p3);
+      setTxt('nyCtaPrimary', c.ctaPrimary);
+      setTxt('nyCtaSecondary', c.ctaSecondary);
+      setTxt('nyDontShowLabel', c.dontShow);
+      setTxt('nyDisclaimer', c.disclaimer);
+      const wa = document.getElementById('nyWhatsappBtn');
+      if (wa) wa.href = 'https://wa.me/918822120920?text=' + encodeURIComponent(c.waText);
+    }
+
+    function openNyOffer() {
+      const modal = document.getElementById('nyOfferModal');
+      if (!modal) return;
+      updateNyOfferLanguage();
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNyOffer() {
+      const modal = document.getElementById('nyOfferModal');
+      const chk = document.getElementById('nyDontShowToday');
+      if (chk && chk.checked) {
+        safeSet('sb_ny2027_dismissed_date', getLocalTodayKey());
+      }
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    (function initNyOffer() {
+      const closeBtn = document.getElementById('nyCloseBtn');
+      const modal = document.getElementById('nyOfferModal');
+      const formBtn = document.getElementById('nyFormBtn');
+      const waBtn = document.getElementById('nyWhatsappBtn');
+
+      if (closeBtn) closeBtn.addEventListener('click', closeNyOffer);
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) closeNyOffer();
+        });
+      }
+      if (formBtn) {
+        formBtn.addEventListener('click', () => {
+          closeNyOffer();
+          const target = document.getElementById('intake-form');
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+      if (waBtn) {
+        waBtn.addEventListener('click', () => {
+          const chk = document.getElementById('nyDontShowToday');
+          if (chk && chk.checked) safeSet('sb_ny2027_dismissed_date', getLocalTodayKey());
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) {
+          closeNyOffer();
+        }
+      });
+
+      const dismissedDate = safeGet('sb_ny2027_dismissed_date', '');
+      if (dismissedDate !== getLocalTodayKey()) {
+        setTimeout(openNyOffer, 1500);
+      }
+    })();
+
     // ---- Initial Render ----
     renderHabits();
     calculateWellness(false);
@@ -1853,6 +2056,28 @@
     applyLanguage();
   </script>
   <script>
+    // ---- Google Analytics / Google Tag Event Helper ----
+    function sbTrackEvent(eventName, params) {
+      try {
+        if (typeof gtag === 'function') {
+          gtag('event', eventName, params || {});
+        }
+      } catch (e) {
+        // Ignore tracking errors
+      }
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('a[href*="wa.me/"]');
+      if (link) {
+        sbTrackEvent('whatsapp_click', {
+          link_id: link.id || 'whatsapp_link',
+          app_lang: typeof currentLang !== 'undefined' ? currentLang : 'hi'
+        });
+      }
+    });
+
+
     if ('serviceWorker' in navigator && location.protocol === 'https:') {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
